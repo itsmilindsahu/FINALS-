@@ -1,13 +1,20 @@
 # Study Planner
 
-A static Vite + React study planner with three independent tracks: Semester, IIT JAM Mathematics, and CAT. Video watch state, notes, pauses, track tasks, and practice records stay in this browser's `localStorage` under the existing `cat-daily-progress-v1` key. JSON export/import remains available.
+A static Vite + React study planner for CAT and IIT JAM Mathematics. The active dashboard puts CAT first and JAM second; the Semester track is hidden until actual course details and exam dates are supplied. Video watch state, notes, pauses, question records, daily practice minutes, and JSON import/export stay in this browser's `localStorage` under the existing `cat-daily-progress-v1` key.
 
-## Tracks and configuration
+## Daily plan
 
-- `config/semester.json` holds the semester start/finish, course list, timetable, and exam dates. The course outline and exam dates have not been supplied yet, so those arrays are intentionally empty. Add actual course codes, names, schedules, and dates there; the app does not infer them.
-- `config/sources.json` holds separate JAM and CAT start/finish and daily-minute settings. Each track has its own schedule and backlog. Sunday is the buffer day. JAM and CAT pause for the configured days before semester exam dates.
-- The JAM target exam month defaults to February 2028; its exact date is marked TBA. Real Analysis and Linear Algebra are the priority-one sprint from January 4 to January 31, 2027; the remaining JAM playlists follow after that window. The Today view calculates their remaining video minutes per study day at 1x, 1.25x, and 1.5x. Topicwise PYQ counters and year checkboxes link to official 2022–2026 MA papers; question text and answers are not copied into the app.
-- The Today view follows Semester → JAM → CAT. Calendar, Library, and Progress have a track filter.
+- CAT: 150 minutes of preparation plus a separate 120-minute problem-practice target.
+- JAM: 60 minutes of lectures plus a separate 60-minute topicwise PYQ target.
+- Combined target: 390 minutes (6 hours 30 minutes) on study days. Sunday is the buffer day.
+- Real Analysis and Linear Algebra are the January sprint pair, from January 4 to January 31, 2027. Their video-time estimate is shown at 1x, 1.25x, and 1.5x, with the PYQ block additional.
+- Selecting a video opens it in a full-page lecture view. JAM lectures show mapped practice questions and links to official past papers.
+
+## Configuration and source content
+
+`config/sources.json` holds independent CAT and JAM targets, schedules, playlist links, and official JAM paper links. `config/semester.json` still holds the semester settings; course and exam arrays are empty because the course outline and dates have not been supplied.
+
+`public/data/jam-user-question-bank.json` contains the 22 complete question statements present in the user-provided practice PDF, grouped by topic and linked to the related official paper when available. The PDF describes a 228-question set and lists more answer-key IDs but does not include the other complete question statements. Missing problems were not generated. The displayed keys are transcribed from the provided PDF and are not independently verified.
 
 ## Build CAT video data
 
@@ -31,16 +38,11 @@ python scripts/build-jam-data.py
 
 A title-based comparison with the official IIT JAM MA syllabus is in `public/data/jam-syllabus-gaps.json` and appears in Progress. It flags titles that do not explicitly indicate a syllabus topic; it cannot confirm lesson contents.
 
-## Run locally
+## Run and verify
 
 ```powershell
 npm install
 npm run dev
-```
-
-The included verification script checks source data, separate scheduling, pause behavior, and legacy CAT progress import:
-
-```powershell
 npm run build
 npm run verify
 ```
@@ -49,4 +51,4 @@ npm run verify
 
 Enable **Settings → Pages → GitHub Actions**. The workflow builds and deploys `dist` at `https://itsmilindsahu.github.io/FINALS-/` when changes reach the deployment branch.
 
-Use **Progress → Export JSON** to back up watch state and notes, then **Import JSON** on another device. Each device stores its own local copy.
+Use **Progress → Export JSON** to back up watch state, notes, question logs, and practice minutes. Import merges optional new fields while preserving older CAT-only exports.

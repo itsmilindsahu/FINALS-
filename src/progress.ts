@@ -7,6 +7,8 @@ export type ProgressState = {
   semesterTasks?: Record<string, unknown[]>
   semesterChecks?: Record<string, boolean>
   jamPractice?: Record<string, unknown>
+  jamQuestions?: Record<string, unknown>
+  dailyPractice?: Record<string, unknown>
 }
 
 export const STORAGE_KEY = 'cat-daily-progress-v1'
@@ -41,6 +43,8 @@ export function parseProgressImport(text: string, current: ProgressState): Progr
       semesterTasks: { ...current.semesterTasks, ...imported.semesterTasks },
       semesterChecks: { ...current.semesterChecks, ...imported.semesterChecks },
       jamPractice: { ...current.jamPractice, ...imported.jamPractice },
+      jamQuestions: { ...current.jamQuestions, ...imported.jamQuestions },
+      dailyPractice: { ...current.dailyPractice, ...imported.dailyPractice },
     }
   } catch { return null }
 }

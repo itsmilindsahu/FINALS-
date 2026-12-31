@@ -1,0 +1,353 @@
+{
+  "sourceDocument": "User-provided IIT JAM MA Topic-Wise & Pattern-Based AI Practice Set (8 pages)",
+  "sourceNote": "Contains 22 complete question statements. The document states a 228-question total and lists additional IDs in its answer-key pages, but does not provide the remaining complete question statements. Do not infer or generate missing questions. Answer keys shown in the UI are transcribed from this supplied document and have not been independently verified.",
+  "questions": [
+    {
+      "id": "2024-q1",
+      "year": 2024,
+      "number": 1,
+      "kind": "MCQ",
+      "marks": 1,
+      "topicId": "sequences-series",
+      "statement": "Let {aₙ} be a bounded sequence of real numbers and let {bₙ} be a sequence such that bₙ → 0 as n → ∞. Then limₙ→∞ aₙbₙ is:",
+      "options": [
+        "0",
+        "1",
+        "∞",
+        "Does not exist"
+      ],
+      "providedKey": "A",
+      "sourcePdfPage": 2
+    },
+    {
+      "id": "2022-q5",
+      "year": 2022,
+      "number": 5,
+      "kind": "MCQ",
+      "marks": 1,
+      "topicId": "sequences-series",
+      "statement": "The radius of convergence of the power series Σₙ₌₁∞ (n³/4ⁿ)x⁵ⁿ is:",
+      "options": [
+        "4",
+        "√4 = 2",
+        "4^(1/5)",
+        "1/4"
+      ],
+      "providedKey": "B",
+      "sourcePdfPage": 3
+    },
+    {
+      "id": "2017-q21",
+      "year": 2017,
+      "number": 21,
+      "kind": "MCQ",
+      "marks": 2,
+      "topicId": "sequences-series",
+      "statement": "The interval of convergence of the power series Σₙ₌₁∞ [(-1)ⁿ/(n·2ⁿ)](x−1)ⁿ is:",
+      "options": [
+        "(-1, 3)",
+        "[-1, 3)",
+        "(-1, 3]",
+        "(-1, 3]"
+      ],
+      "providedKey": "D",
+      "sourcePdfPage": 3
+    },
+    {
+      "id": "2020-q9",
+      "year": 2020,
+      "number": 9,
+      "kind": "MCQ",
+      "marks": 1,
+      "topicId": "sequences-series",
+      "statement": "The radius of convergence of the power series Σₙ₌₁∞ ((n+2)/n)ⁿ² xⁿ is:",
+      "options": [
+        "e²",
+        "1/e",
+        "e",
+        "1/e²"
+      ],
+      "providedKey": "D",
+      "sourcePdfPage": 3
+    },
+    {
+      "id": "2017-q59",
+      "year": 2017,
+      "number": 59,
+      "kind": "NAT",
+      "marks": 2,
+      "topicId": "sequences-series",
+      "statement": "The radius of convergence of the power series Σₙ₌₁∞ (n!)^(1/n²)xⁿ about x = 0 is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "1",
+      "sourcePdfPage": 3
+    },
+    {
+      "id": "2021-q42",
+      "year": 2021,
+      "number": 42,
+      "kind": "NAT",
+      "marks": 1,
+      "topicId": "sequences-series",
+      "statement": "The value of limₙ→∞ (3ⁿ + 5ⁿ + 7ⁿ)^(1/n) is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "7",
+      "sourcePdfPage": 3
+    },
+    {
+      "id": "2017-q19",
+      "year": 2017,
+      "number": 19,
+      "kind": "MCQ",
+      "marks": 2,
+      "topicId": "one-variable",
+      "statement": "Let f: [0,1] → ℝ be a function satisfying |f(x) − f(y)| ≤ (x − y)^(3/2) for all x,y ∈ [0,1]. If f(0) = 1, then ∫₀¹ f(x) dx equals:",
+      "options": [
+        "0",
+        "1/2",
+        "2",
+        "1"
+      ],
+      "providedKey": "D",
+      "sourcePdfPage": 3
+    },
+    {
+      "id": "2022-q34",
+      "year": 2022,
+      "number": 34,
+      "kind": "MSQ",
+      "marks": 2,
+      "topicId": "one-variable",
+      "statement": "Let f: ℝ → ℝ be a function such that |f(x) − f(y)| ≤ |x − y|^(3/2) for all x,y ∈ ℝ. Which of the following statements is/are TRUE?",
+      "options": [
+        "f is a constant function",
+        "f is strictly increasing",
+        "f′(x) = 1 for all x",
+        "f is differentiable on ℝ"
+      ],
+      "providedKey": "A, D",
+      "sourcePdfPage": 4
+    },
+    {
+      "id": "2023-q6",
+      "year": 2023,
+      "number": 6,
+      "kind": "MCQ",
+      "marks": 1,
+      "topicId": "one-variable",
+      "statement": "The value of limₐ→0⁺ [∫₀ᵃ sin(x²) dx] / [∫₀ᵃ (ln(x+1))² dx] is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Does not exist"
+      ],
+      "providedKey": "B",
+      "sourcePdfPage": 4
+    },
+    {
+      "id": "2020-q54",
+      "year": 2020,
+      "number": 54,
+      "kind": "NAT",
+      "marks": 2,
+      "topicId": "one-variable",
+      "statement": "Let f(x) = √x + αx, x > 0, and let g(x) = a₀ + a₁(x−1) + a₂(x−1)² be the sum of the first three terms of the Taylor series of f(x) around x = 1. If g(3) = 3, then α is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "1.00",
+      "sourcePdfPage": 4
+    },
+    {
+      "id": "2017-q6",
+      "year": 2017,
+      "number": 6,
+      "kind": "MCQ",
+      "marks": 1,
+      "topicId": "multivariable",
+      "statement": "The value of the integral ∫₀¹ ∫ₓ¹ sin(y²) dy dx is:",
+      "options": [
+        "(1−cos(1))/4",
+        "1−cos(1)",
+        "(1/2)cos(1)",
+        "(1−cos(1))/2"
+      ],
+      "providedKey": "D",
+      "sourcePdfPage": 4
+    },
+    {
+      "id": "2020-q21",
+      "year": 2020,
+      "number": 21,
+      "kind": "MCQ",
+      "marks": 2,
+      "topicId": "multivariable",
+      "statement": "Let D = {(x,y) ∈ ℝ² : x² + y² ≤ 4}. The double integral ∬D √(1+4(x²+y²)) dx dy in polar coordinates is:",
+      "options": [
+        "∫₀²π ∫₀⁴ √(1+4r²) dr dθ",
+        "∫₀²π ∫₀² √(1+4r²) dr dθ",
+        "∫₀²π ∫₀² √(1+4r²) dθ dr",
+        "∫₀²π ∫₀² √(1+4r²) r dr dθ"
+      ],
+      "providedKey": "D",
+      "sourcePdfPage": 4
+    },
+    {
+      "id": "2020-q53",
+      "year": 2020,
+      "number": 53,
+      "kind": "NAT",
+      "marks": 2,
+      "topicId": "multivariable",
+      "statement": "The minimum value of the function f(x,y) = x² + xy + y² − 3x − 6y + 11 on ℝ² is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "2.00",
+      "sourcePdfPage": 5
+    },
+    {
+      "id": "2021-q58",
+      "year": 2021,
+      "number": 58,
+      "kind": "NAT",
+      "marks": 2,
+      "topicId": "multivariable",
+      "statement": "Let S = {(x,y,z) ∈ ℝ³ : z = 1−x²−y², z ≥ 0} and F⃗ = −y î + (x−1) ĵ + z² k̂. The value of (1/π) ∬S (∇×F⃗)·n̂ dS is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "2.00",
+      "sourcePdfPage": 5
+    },
+    {
+      "id": "2018-q49",
+      "year": 2018,
+      "number": 49,
+      "kind": "NAT",
+      "marks": 1,
+      "topicId": "vector-spaces",
+      "statement": "Let W₁ be the subspace of M₅×₂(ℝ) with row sum 0, and W₂ with column sum 0. The dimension of W₁ ∩ W₂ is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "4",
+      "sourcePdfPage": 5
+    },
+    {
+      "id": "2020-q8",
+      "year": 2020,
+      "number": 8,
+      "kind": "MCQ",
+      "marks": 1,
+      "topicId": "linear-transformations",
+      "statement": "Let T: ℝ² → ℝ² be the reflection about the line y = x. The matrix representation of T with respect to the standard basis is:",
+      "options": [
+        "[[1,0],[0,−1]]",
+        "[[-1,0],[0,1]]",
+        "[[0,−1],[-1,0]]",
+        "[[0,1],[1,0]]"
+      ],
+      "providedKey": "D",
+      "sourcePdfPage": 5
+    },
+    {
+      "id": "2021-q39",
+      "year": 2021,
+      "number": 39,
+      "kind": "MSQ",
+      "marks": 2,
+      "topicId": "linear-transformations",
+      "statement": "Let V be finite dimensional and T: V → V linear. If rank(T) = rank(T²), which of the following is/are TRUE?",
+      "options": [
+        "N(T) = N(T²)",
+        "R(T) = R(T²)",
+        "N(T) ∩ R(T) = {0}",
+        "N(T) = {0}"
+      ],
+      "providedKey": "A, B, C",
+      "sourcePdfPage": 5
+    },
+    {
+      "id": "2021-q60",
+      "year": 2021,
+      "number": 60,
+      "kind": "NAT",
+      "marks": 2,
+      "topicId": "linear-transformations",
+      "statement": "Let A = diag(1, 1, −1, −1) ∈ M₄(ℝ). Let Tₐ(X) = AX − XA for X ∈ M₄(ℝ). The dimension of the range of Tₐ is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "8",
+      "sourcePdfPage": 5
+    },
+    {
+      "id": "2017-q38",
+      "year": 2017,
+      "number": 38,
+      "kind": "MSQ",
+      "marks": 2,
+      "topicId": "eigenvalues",
+      "statement": "Let P ∈ M₃(ℝ) such that P³ = P. Which of the following statements is/are TRUE?",
+      "options": [
+        "The eigenvalues of P must be 0 or 1",
+        "The eigenvalues of P belong to {−1, 0, 1}",
+        "P is diagonalizable over ℝ",
+        "P is non-singular"
+      ],
+      "providedKey": "B, C",
+      "sourcePdfPage": 6
+    },
+    {
+      "id": "2020-q19",
+      "year": 2020,
+      "number": 19,
+      "kind": "MCQ",
+      "marks": 2,
+      "topicId": "eigenvalues",
+      "statement": "Let M be a real 6×6 matrix with eigenvalues 2 and −1. If M⁵ = aI + bM for a,b ∈ ℝ, then:",
+      "options": [
+        "a = 10, b = 11",
+        "a = −11, b = 10",
+        "a = −10, b = 11",
+        "a = 10, b = −11"
+      ],
+      "providedKey": "D",
+      "sourcePdfPage": 6
+    },
+    {
+      "id": "2021-q56",
+      "year": 2021,
+      "number": 56,
+      "kind": "NAT",
+      "marks": 2,
+      "topicId": "matrices",
+      "statement": "The determinant of the 4×4 matrix [[2021,2020,2020,2020],[2021,2021,2020,2020],[2021,2021,2021,2020],[2021,2021,2021,2021]] is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "2021",
+      "sourcePdfPage": 6
+    },
+    {
+      "id": "2021-q59",
+      "year": 2021,
+      "number": 59,
+      "kind": "NAT",
+      "marks": 2,
+      "topicId": "eigenvalues",
+      "statement": "Let A = [[2,−1,3],[2,−1,3],[3,2,−1]]. The largest eigenvalue of A is ____.",
+      "options": [
+        "Numerical answer"
+      ],
+      "providedKey": "4",
+      "sourcePdfPage": 6
+    }
+  ]
+}

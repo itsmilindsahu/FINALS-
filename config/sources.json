@@ -127,16 +127,18 @@
       ],
       "studyDaysPerWeek": 6,
       "defaultDailyBudgetMinutes": 60
-    }
+    },
+    "dailyPracticeMinutes": 60
   },
   "catTrack": {
     "startDate": "2027-01-04",
     "finishDate": "2027-08-31",
     "revisionStartDate": "2027-09-01",
     "revisionFinishDate": "2027-11-30",
-    "dailyMinutes": 90,
+    "dailyMinutes": 150,
     "studyDaysPerWeek": 6,
-    "bufferDay": "Sunday"
+    "bufferDay": "Sunday",
+    "dailyPracticeMinutes": 120
   },
   "qaWorkbook": "qa all links.xlsx",
   "playlists": {
