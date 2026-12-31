@@ -6,7 +6,7 @@ A static Vite + React study planner with three independent tracks: Semester, IIT
 
 - `config/semester.json` holds the semester start/finish, course list, timetable, and exam dates. The course outline and exam dates have not been supplied yet, so those arrays are intentionally empty. Add actual course codes, names, schedules, and dates there; the app does not infer them.
 - `config/sources.json` holds separate JAM and CAT start/finish and daily-minute settings. Each track has its own schedule and backlog. Sunday is the buffer day. JAM and CAT pause for the configured days before semester exam dates.
-- The JAM target exam month defaults to February 2028; its exact date is marked TBA. Official paper links are used in the topic checklist and every second Sunday timed-paper slot.
+- The JAM target exam month defaults to February 2028; its exact date is marked TBA. Real Analysis and Linear Algebra are the priority-one sprint from January 4 to January 31, 2027; the remaining JAM playlists follow after that window. The Today view calculates their remaining video minutes per study day at 1x, 1.25x, and 1.5x. Topicwise PYQ counters and year checkboxes link to official 2022–2026 MA papers; question text and answers are not copied into the app.
 - The Today view follows Semester → JAM → CAT. Calendar, Library, and Progress have a track filter.
 
 ## Build CAT video data

@@ -16,7 +16,7 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): ProgressState {
     const saved = JSON.parse(storage.getItem(STORAGE_KEY) || 'null')
     if (saved && typeof saved.videos === 'object' && Array.isArray(saved.pauses)) return saved
   } catch { /* Empty or invalid local progress starts clean. */ }
-  return { videos: {}, pauses: [], dark: false }
+  return { videos: {}, pauses: [], dark: true }
 }
 
 export function saveProgress(storage: Pick<Storage, 'setItem'>, state: ProgressState) {

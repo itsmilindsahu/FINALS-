@@ -17,6 +17,9 @@ assert.equal(new Set(videos.map(v => `${v.section}:${v.id}`)).size, videos.lengt
 assert.equal(skipped.length, 118, 'All unresolved QA links must be reported')
 assert.equal(sources.jamTrack.playlists.length, 5, 'JAM must use only the five configured playlists')
 assert.equal(jamVideos.length, 62, 'JAM data count must match the built configured playlist sources')
+assert.deepEqual(sources.jamTrack.priorityOneSprint.topics, ['Real Analysis', 'Linear Algebra'])
+assert.equal(sources.jamTrack.priorityOneSprint.finishDate, '2027-01-31')
+assert.deepEqual(sources.jamTrack.paperYears.map(p => p.year), [2022, 2023, 2024, 2025, 2026])
 assert(jamVideos.every(v => v.title && v.duration > 0), 'JAM metadata must have real titles and durations')
 assert.equal(semester.courses.length, 0, 'Unknown semester courses must not be invented')
 assert.equal(semester.examDates.length, 0, 'Unknown semester exam dates must not be invented')
@@ -48,6 +51,20 @@ try {
   const paused = makeSchedule(videos, [['2027-01-04', '2027-01-08']], {}, '2026-12-31', catOptions)
   assert(!paused.studyDays.some(d => d >= '2027-01-04' && d <= '2027-01-08'), 'Paused dates must be removed from study days')
   assert.equal(paused.studyDays.flatMap(d => paused.byDay[d] || []).length, core.length, 'Pausing dates must retain all lectures')
+
+  const priorityConfig = sources.jamTrack.priorityOneSprint
+  const priorityVideos = jamVideos.filter(v => priorityConfig.topics.includes(v.topic))
+  const priorityOptions = { start: priorityConfig.startDate, finish: priorityConfig.finishDate, target: priorityConfig.defaultDailyBudgetMinutes }
+  const prioritySchedule = makeSchedule(priorityVideos, [], {}, '2026-12-31', priorityOptions)
+  const priorityAssigned = prioritySchedule.studyDays.flatMap(d => prioritySchedule.byDay[d] || [])
+  assert.equal(prioritySchedule.studyDays.length, 24, 'Priority-one sprint must provide six study days per week through January 31')
+  assert.equal(priorityVideos.length, 32, 'Priority-one sprint must include Real Analysis and Linear Algebra only')
+  assert.equal(priorityAssigned.length, priorityVideos.length, 'Every priority-one lecture must fit in the January window')
+  assert(prioritySchedule.days.every(d => d <= priorityConfig.finishDate), 'Priority-one schedule must not spill into the later JAM topics')
+  const laterVideos = jamVideos.filter(v => !priorityConfig.topics.includes(v.topic))
+  const laterOptions = { start: '2027-02-01', finish: jamEnd, target: sources.jamTrack.dailyMinutes }
+  const laterSchedule = makeSchedule(laterVideos, [], {}, '2026-12-31', laterOptions)
+  assert(laterSchedule.studyDays.every(d => d >= '2027-02-01'), 'Remaining JAM playlists must follow the priority-one sprint')
 
   const jamSchedule = makeSchedule(jamVideos, [], {}, '2026-12-31', jamOptions)
   const jamAssigned = jamSchedule.studyDays.flatMap(d => jamSchedule.byDay[d] || [])
@@ -82,8 +99,10 @@ try {
   assert.match(source, /allowfullscreen/)
   assert.match(source, /onYouTubeIframeAPIReady/)
   assert.match(css, /@media\(max-width:620px\)/)
+  assert.match(css, /jan-sprint-card/)
+  assert.match(source, /After this lecture/)
   console.log('CAT counts:', counts, 'Skipped:', skipped.length, 'JAM videos:', jamVideos.length)
-  console.log(`Schedules: CAT ${core.length} exactly once; JAM ${jamVideos.length} exactly once; ${missedIds.length} moved after three missed days; next buffer has ${(shifted.bufferByDay['2027-01-10'] || []).length}.`)
+  console.log(`Schedules: CAT ${core.length} exactly once; JAM ${jamVideos.length} exactly once; priority-one ${priorityAssigned.length} lectures by January 31; ${missedIds.length} moved after three missed days; next buffer has ${(shifted.bufferByDay['2027-01-10'] || []).length}.`)
   console.log('Pause recalculation: passed. Local reload and export/import: passed.')
   console.log('Sandbox, rel=0, fullscreen, and phone breakpoint checks: passed.')
 } finally { await server.close() }
