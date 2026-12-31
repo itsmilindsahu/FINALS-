@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cache/
+qa all links.xlsx
+__pycache__/
+*.pyc
+*.tsbuildinfo

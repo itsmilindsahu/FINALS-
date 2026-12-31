@@ -1,0 +1,14 @@
+{
+  "startDate": "2027-01-04",
+  "finishDate": "2027-08-31",
+  "revisionStartDate": "2027-09-01",
+  "revisionFinishDate": "2027-11-30",
+  "dailyTargetMinutes": 150,
+  "studyDaysPerWeek": 6,
+  "timezone": "Asia/Kolkata",
+  "qaWorkbook": "qa all links.xlsx",
+  "playlists": {
+    "DILR": "https://www.youtube.com/playlist?list=PLxht4dVcisIIGMmxx0bTZv9F68dtuD9hY",
+    "VARC": "https://www.youtube.com/playlist?list=PLbHkyZ2DLJg-8T4VEU7ivM2WcIwqt7t7f"
+  }
+}
