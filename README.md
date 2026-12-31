@@ -28,6 +28,6 @@ The configured Gejo playlist has 24 VARC concept and strategy videos, not actual
 
 ## Deploy to GitHub Pages
 
-Create a GitHub repository named `cat-daily` under `itsmilindsahu`, authenticate with `gh auth login -h github.com`, then push this project to its `main` branch. Enable **Settings → Pages → GitHub Actions**. The included workflow builds and deploys `dist`; the Pages base path is `/cat-daily/`. Later redeploys run automatically after a push to `main`.
+Push this project to `itsmilindsahu/FINALS-` on its `main` branch. Enable **Settings → Pages → GitHub Actions**. The included workflow builds and deploys `dist` at `https://itsmilindsahu.github.io/FINALS-/`; later redeploys run automatically after a push to `main`.
 
 Use **Progress → Export JSON** to back up watch state and notes, then **Import JSON** on another device. Each device stores its own local copy.
