@@ -3,6 +3,10 @@ export type ProgressState = {
   pauses: [string, string][]
   dark: boolean
   unavailable?: Record<string, string>
+  jamPauses?: [string, string][]
+  semesterTasks?: Record<string, unknown[]>
+  semesterChecks?: Record<string, boolean>
+  jamPractice?: Record<string, unknown>
 }
 
 export const STORAGE_KEY = 'cat-daily-progress-v1'
@@ -33,6 +37,10 @@ export function parseProgressImport(text: string, current: ProgressState): Progr
       videos: { ...current.videos, ...imported.videos },
       pauses: imported.pauses,
       unavailable: { ...current.unavailable, ...imported.unavailable },
+      jamPauses: Array.isArray(imported.jamPauses) ? imported.jamPauses : current.jamPauses,
+      semesterTasks: { ...current.semesterTasks, ...imported.semesterTasks },
+      semesterChecks: { ...current.semesterChecks, ...imported.semesterChecks },
+      jamPractice: { ...current.jamPractice, ...imported.jamPractice },
     }
   } catch { return null }
 }

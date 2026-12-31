@@ -1,17 +1,35 @@
-# CAT Daily
+# Study Planner
 
-A private, static Vite + React study dashboard. Watch data and notes stay in this browser's `localStorage`; there is no account or backend.
+A static Vite + React study planner with three independent tracks: Semester, IIT JAM Mathematics, and CAT. Video watch state, notes, pauses, track tasks, and practice records stay in this browser's `localStorage` under the existing `cat-daily-progress-v1` key. JSON export/import remains available.
 
-## Build video data
+## Tracks and configuration
 
-Keep the QA workbook in the project root as `qa all links.xlsx`. Edit `config/sources.json` to change playlist URLs or the start, finish, and daily target settings. Install Python packages and `yt-dlp`, then run:
+- `config/semester.json` holds the semester start/finish, course list, timetable, and exam dates. The course outline and exam dates have not been supplied yet, so those arrays are intentionally empty. Add actual course codes, names, schedules, and dates there; the app does not infer them.
+- `config/sources.json` holds separate JAM and CAT start/finish and daily-minute settings. Each track has its own schedule and backlog. Sunday is the buffer day. JAM and CAT pause for the configured days before semester exam dates.
+- The JAM target exam month defaults to February 2028; its exact date is marked TBA. Official paper links are used in the topic checklist and every second Sunday timed-paper slot.
+- The Today view follows Semester → JAM → CAT. Calendar, Library, and Progress have a track filter.
+
+## Build CAT video data
+
+The CAT QA data build needs the local QA workbook `qa all links.xlsx`. Install dependencies and run:
 
 ```powershell
 python -m pip install openpyxl yt-dlp
 python scripts/build-data.py
 ```
 
-The script reads YouTube hyperlinks from worksheet cells, obtains authoritative titles and durations with `yt-dlp`, and writes `public/data/videos.json` plus `public/data/skipped.json`. Read the skipped report before studying: unavailable links are not replaced with invented videos. The browser additionally catches embed errors from the IFrame API.
+This writes CAT data to `public/data/videos.json` and `public/data/skipped.json`. The workbook is not included in the repository. Do not run this script unless that workbook is present and you intend to rebuild the CAT source data.
+
+## Build JAM playlist data
+
+The separate JAM builder uses the five playlist URLs in `config/sources.json` and writes only `public/data/jam.json` and `public/data/jam-skipped.json`:
+
+```powershell
+python -m pip install yt-dlp
+python scripts/build-jam-data.py
+```
+
+A title-based comparison with the official IIT JAM MA syllabus is in `public/data/jam-syllabus-gaps.json` and appears in Progress. It flags titles that do not explicitly indicate a syllabus topic; it cannot confirm lesson contents.
 
 ## Run locally
 
@@ -20,14 +38,15 @@ npm install
 npm run dev
 ```
 
-## Change dates
+The included verification script checks source data, separate scheduling, pause behavior, and legacy CAT progress import:
 
-Change `startDate`, `finishDate`, `revisionStartDate`, `revisionFinishDate`, and `dailyTargetMinutes` in `config/sources.json`, then rebuild data if playlist sources changed. Pause ranges can also be managed from Progress. Progress remains keyed by YouTube ID when the schedule recalculates.
-
-The configured Gejo playlist has 24 VARC concept and strategy videos, not actual CAT paper PYQs. It is included because it was selected as the VARC source; it does not satisfy the original PYQ-only constraint.
+```powershell
+npm run build
+npm run verify
+```
 
 ## Deploy to GitHub Pages
 
-Push this project to `itsmilindsahu/FINALS-` on its `main` branch. Enable **Settings → Pages → GitHub Actions**. The included workflow builds and deploys `dist` at `https://itsmilindsahu.github.io/FINALS-/`; later redeploys run automatically after a push to `main`.
+Enable **Settings → Pages → GitHub Actions**. The workflow builds and deploys `dist` at `https://itsmilindsahu.github.io/FINALS-/` when changes reach the deployment branch.
 
 Use **Progress → Export JSON** to back up watch state and notes, then **Import JSON** on another device. Each device stores its own local copy.

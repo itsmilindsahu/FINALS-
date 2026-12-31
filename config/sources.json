@@ -3,9 +3,62 @@
   "finishDate": "2027-08-31",
   "revisionStartDate": "2027-09-01",
   "revisionFinishDate": "2027-11-30",
-  "dailyTargetMinutes": 150,
+  "dailyTargetMinutes": 90,
   "studyDaysPerWeek": 6,
   "timezone": "Asia/Kolkata",
+  "activeTrack": "JAM",
+  "jamTrack": {
+    "startDate": "2027-01-04",
+    "finishDate": null,
+    "targetExamMonth": "2028-02",
+    "targetExamDate": null,
+    "targetExamDateStatus": "TBA",
+    "dailyMinutes": 60,
+    "studyDaysPerWeek": 6,
+    "bufferDay": "Sunday",
+    "playlists": [
+      {"topic":"Real Analysis", "url":"https://www.youtube.com/playlist?list=PLTYWkBB_Zi67KTmbeDxxBPxcEeqPfPC6f"},
+      {"topic":"Linear Algebra", "url":"https://www.youtube.com/playlist?list=PL8bZZHwl4U149U8N8j69WBGkpeVvRhB84"},
+      {"topic":"Group Theory", "url":"https://www.youtube.com/playlist?list=PL8bZZHwl4U153HncGMhT4EDhu_PjQD_MS"},
+      {"topic":"ODE", "url":"https://www.youtube.com/playlist?list=PL8bZZHwl4U159zumsiX9xSF4b1Bwg8MmP"},
+      {"topic":"Integral Calculus", "url":"https://www.youtube.com/playlist?list=PL8bZZHwl4U15c1xJc9v3LBjWEmPwDPAN_"}
+    ],
+    "officialSyllabusUrl": "https://www.jam.iitkgp.ac.in/docs/ma_2027_syllabus.pdf",
+    "officialPapersIndexUrl": "https://www.jam.iitkgp.ac.in/download.html",
+    "paperYears": [
+      {"year":2022,"url":"https://jam.iitkgp.ac.in/docs/2022_MA_QP.pdf"},
+      {"year":2023,"url":"https://jam.iitkgp.ac.in/docs/2023_MA_QP_AK.pdf"},
+      {"year":2024,"url":"https://jam.iitkgp.ac.in/docs/2024_MA_QP_AK.pdf"},
+      {"year":2025,"url":"https://jam.iitkgp.ac.in/docs/2025_MA_QP_AK.pdf"},
+      {"year":2026,"url":"https://jam.iitkgp.ac.in/docs/2026_MA_QP_AK.pdf"}
+    ],
+    "fullPaperEveryWeeks": 2,
+    "fullPaperDurationMinutes": 180,
+    "topicPractice": [
+      {"id":"sequences-series","topic":"Sequences and series of real numbers"},
+      {"id":"one-variable","topic":"Functions of one real variable: limits, continuity, differentiation and mean value theorems"},
+      {"id":"power-series","topic":"Power series: convergence, radius, term-wise differentiation and integration"},
+      {"id":"multivariable","topic":"Functions of two or three real variables: limits, continuity and derivatives"},
+      {"id":"multivariable-extrema","topic":"Multivariable maxima and minima"},
+      {"id":"integral-calculus","topic":"Integral calculus: double/triple integrals, order changes, areas and volumes"},
+      {"id":"differential-equations","topic":"Differential equations: first-order methods and second-order constant-coefficient equations"},
+      {"id":"basic-algebra","topic":"Permutations, combinations and binomial theorem"},
+      {"id":"matrices","topic":"Matrices: systems, rank, nullity, inverse and determinant"},
+      {"id":"eigenvalues","topic":"Eigenvalues and eigenvectors"},
+      {"id":"vector-spaces","topic":"Finite dimensional vector spaces: independence, basis and dimension"},
+      {"id":"linear-transformations","topic":"Linear transformations, matrix representation, range and null space"},
+      {"id":"groups","topic":"Groups: cyclic, abelian, permutation groups, subgroups, quotient groups and homomorphisms"}
+    ]
+  },
+  "catTrack": {
+    "startDate": "2027-01-04",
+    "finishDate": "2027-08-31",
+    "revisionStartDate": "2027-09-01",
+    "revisionFinishDate": "2027-11-30",
+    "dailyMinutes": 90,
+    "studyDaysPerWeek": 6,
+    "bufferDay": "Sunday"
+  },
   "qaWorkbook": "qa all links.xlsx",
   "playlists": {
     "DILR": "https://www.youtube.com/playlist?list=PLxht4dVcisIIGMmxx0bTZv9F68dtuD9hY",
